@@ -1,0 +1,89 @@
+name: Build XappzOS ISO
+on:
+  workflow_dispatch:
+jobs:
+  iso:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Unpack kit
+        run: |
+          mkdir kit && cd kit
+          base64 -d <<'KIT' | tar xz
+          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
+          qqmmmmqqqaaaaqqpppr+FP0HVdT1BgB4AAA=
+          KIT
+      - name: Build ISO
+        run: |
+          cd kit
+          chmod +x build.sh tools/xappz-pack.py
+          ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xappzos-iso
+          path: kit/out/xappzos.iso
